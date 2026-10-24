@@ -2,9 +2,10 @@
 
 namespace App\Exports;
 
+use Maatwebsite\Excel\Concerns\Export;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 
-class MonthlyRecapAttendanceWithSummaryExport implements WithMultipleSheets
+class MonthlyRecapAttendanceWithSummaryExport implements WithMultipleSheets, Export
 {
     protected $month;
 

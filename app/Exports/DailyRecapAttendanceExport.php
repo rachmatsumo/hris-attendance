@@ -12,6 +12,7 @@ use Maatwebsite\Excel\Events\AfterSheet;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class DailyRecapAttendanceExport implements FromCollection, WithHeadings, WithMapping, WithEvents
 {
@@ -23,7 +24,7 @@ class DailyRecapAttendanceExport implements FromCollection, WithHeadings, WithMa
         $this->date = $date;
     }
 
-    public function collection()
+    public function collection(): Collection
     {   
         $date = $this->date;
         return WorkSchedule::with([

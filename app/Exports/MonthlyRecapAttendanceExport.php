@@ -8,12 +8,14 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Events\AfterSheet;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
-class MonthlyRecapAttendanceExport implements FromCollection, WithHeadings, WithMapping, WithEvents
+class MonthlyRecapAttendanceExport implements FromCollection, WithHeadings, WithMapping, WithEvents, WithTitle
 {
     protected $month;
     protected $counter = 1;
@@ -28,7 +30,7 @@ class MonthlyRecapAttendanceExport implements FromCollection, WithHeadings, With
         return 'Detail';
     }
 
-    public function collection()
+    public function collection(): Collection
     {
         $start = now()->createFromFormat('Y-m', $this->month)->startOfMonth();
         $end = now()->createFromFormat('Y-m', $this->month)->endOfMonth();

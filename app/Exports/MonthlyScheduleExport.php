@@ -15,6 +15,8 @@ use Maatwebsite\Excel\Events\AfterSheet;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+use Illuminate\Support\Collection;
 
 class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping, WithEvents
 {
@@ -29,7 +31,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
         $this->workingTimes = WorkingTime::all();
     }
 
-    public function collection()
+    public function collection(): Collection
     {
         $data = collect();
 
@@ -132,7 +134,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
                 $totalCols = count($period) + 3;
 
                 // Style header
-                $sheet->getStyle('A1:' . $sheet->getCellByColumnAndRow($totalCols, 1)->getCoordinate())->applyFromArray([
+                $sheet->getStyle('A1:' . $sheet->getCell([$totalCols, 1])->getCoordinate())->applyFromArray([
                     'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER,'vertical' => Alignment::VERTICAL_CENTER],
                     'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN]],
                     'font' => ['bold' => true],
@@ -148,7 +150,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
                     if ($userScheduleCount === 0) continue; // skip user tanpa schedule
 
                     foreach ([1,2,3] as $col) {
-                        $sheet->getCellByColumnAndRow($col, $rowIndex)->getStyle()->applyFromArray([
+                        $sheet->getCell([$col, $rowIndex])->getStyle()->applyFromArray([
                             'alignment' => ['horizontal' => Alignment::HORIZONTAL_LEFT,'vertical' => Alignment::VERTICAL_CENTER],
                             'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN]],
                         ]);
@@ -173,7 +175,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
                             $value = '-';
                         }
 
-                        $cell = $sheet->getCellByColumnAndRow($colIndex, $rowIndex);
+                        $cell = $sheet->getCell([$colIndex, $rowIndex]);
                         $cell->setValue($value);
 
                         $cell->getStyle()->applyFromArray([
@@ -194,7 +196,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
                             $mergeStartCol = $colIndex;
                         } elseif ($value !== $prevValue) {
                             if ($mergeStartCol < $colIndex - 1) {
-                                $sheet->mergeCellsByColumnAndRow($mergeStartCol, $rowIndex, $colIndex - 1, $rowIndex);
+                                $sheet->mergeCells([$mergeStartCol, $rowIndex, $colIndex - 1, $rowIndex]);
                             }
                             $mergeStartCol = $colIndex;
                             $prevValue = $value;
@@ -204,7 +206,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
                     }
 
                     if ($mergeStartCol < $colIndex - 1) {
-                        $sheet->mergeCellsByColumnAndRow($mergeStartCol, $rowIndex, $colIndex - 1, $rowIndex);
+                        $sheet->mergeCells([$mergeStartCol, $rowIndex, $colIndex - 1, $rowIndex]);
                     }
 
                     $rowIndex++;
@@ -216,7 +218,7 @@ class MonthlyScheduleExport implements FromCollection, WithHeadings, WithMapping
                 }
 
                 for ($col=4; $col<=$totalCols; $col++) {
-                    $sheet->getColumnDimensionByColumn($col)->setWidth(6);
+                    $sheet->getColumnDimension(Coordinate::stringFromColumnIndex($col))->setWidth(6);
                 }
             }
         ];

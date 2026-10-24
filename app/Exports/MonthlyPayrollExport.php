@@ -10,6 +10,7 @@ use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Events\BeforeSheet;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
+use Illuminate\Support\Collection;
 
 class MonthlyPayrollExport implements FromCollection, WithHeadings, WithMapping, WithColumnFormatting, WithEvents
 {
@@ -20,7 +21,7 @@ class MonthlyPayrollExport implements FromCollection, WithHeadings, WithMapping,
         $this->month = $month; // format Y-m, misal 2025-08
     }
 
-    public function collection()
+    public function collection(): Collection
     {
         $year  = date('Y', strtotime($this->month));
         $month = date('m', strtotime($this->month));

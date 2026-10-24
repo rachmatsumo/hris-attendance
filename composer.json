@@ -13,9 +13,8 @@
         "laravel/sanctum": "^4.2",
         "laravel/tinker": "^2.10.1",
         "laravel/ui": "^4.6",
-        "maatwebsite/excel": "^3.1",
-        "mpdf/mpdf": "^8.2",
-        "phpoffice/phpspreadsheet": "^1.30"
+        "maatwebsite/excel": "^4.0",
+        "mpdf/mpdf": "^8.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

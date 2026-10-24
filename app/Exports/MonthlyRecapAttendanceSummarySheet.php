@@ -6,6 +6,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 use Maatwebsite\Excel\Concerns\WithEvents;
+use Maatwebsite\Excel\Concerns\WithTitle;
 use Maatwebsite\Excel\Events\AfterSheet;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -14,8 +15,9 @@ use PhpOffice\PhpSpreadsheet\Style\Font;
 use App\Models\User;
 use App\Models\WorkSchedule;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
-class MonthlyRecapAttendanceSummarySheet implements FromCollection, WithHeadings, WithMapping, WithEvents
+class MonthlyRecapAttendanceSummarySheet implements FromCollection, WithHeadings, WithMapping, WithEvents, WithTitle
 {
     protected $month;
     protected $users;
@@ -31,7 +33,7 @@ class MonthlyRecapAttendanceSummarySheet implements FromCollection, WithHeadings
         return 'Summary'; 
     }
 
-    public function collection()
+    public function collection(): Collection
     {
         $start = Carbon::createFromFormat('Y-m', $this->month)->startOfMonth();
         $end = Carbon::createFromFormat('Y-m', $this->month)->endOfMonth();
