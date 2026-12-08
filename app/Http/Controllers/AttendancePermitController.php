@@ -100,7 +100,7 @@ class AttendancePermitController extends Controller
 
     public function show($id)
     { 
-        $data = AttendancePermit::find($id);
+        $data = AttendancePermit::where('user_id', Auth::id())->find($id);
  
         if (!$data) {
             return response()->json([
@@ -113,7 +113,7 @@ class AttendancePermitController extends Controller
 
     public function destroy($id)
     {
-        $AttendancePermit = AttendancePermit::find($id);
+        $AttendancePermit = AttendancePermit::where('user_id', Auth::id())->find($id);
 
         if (!$AttendancePermit) {
             return response()->json([
@@ -137,7 +137,7 @@ class AttendancePermitController extends Controller
             'evidence' => 'nullable|image|mimes:jpg,jpeg,png|max:2048', // max 2MB
         ]);
 
-        $AttendancePermit = AttendancePermit::find($id);
+        $AttendancePermit = AttendancePermit::where('user_id', Auth::id())->find($id);
 
         if (!$AttendancePermit) {
             return response()->json([
